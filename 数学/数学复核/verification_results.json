@@ -1,0 +1,40 @@
+{
+  "python": "3.13.9",
+  "numpy": "2.3.5",
+  "sympy": "1.14.0",
+  "gaussian_symbolic_check": {
+    "symbolic_residual": "0",
+    "transform_2d": "2*pi*sigma**2*exp(-2*pi**2*sigma**2*(eta**2 + xi**2))"
+  },
+  "complex_pupil_dft_checks": [
+    {
+      "s": 0.37,
+      "relative_autocorrelation_error": 5.891389780458914e-16,
+      "relative_support_leakage": 4.9510652890594557e-17,
+      "relative_parseval_error": 6.661338147750939e-16,
+      "error_if_conjugation_sign_reversed": 0.33727100902434026
+    },
+    {
+      "s": 1.0,
+      "relative_autocorrelation_error": 1.9637965934863046e-16,
+      "relative_support_leakage": 4.5414322477400164e-17,
+      "relative_parseval_error": 2.220446049250313e-16,
+      "error_if_conjugation_sign_reversed": 0.3372710090243402
+    },
+    {
+      "s": 2.4,
+      "relative_autocorrelation_error": 1.9637965934863046e-16,
+      "relative_support_leakage": 1.5289073824720357e-16,
+      "relative_parseval_error": 2.220446049250313e-16,
+      "error_if_conjugation_sign_reversed": 0.3372710090243402
+    }
+  ],
+  "common_unitary_check": {
+    "unitarity_frobenius_error": 1.3516919841280532e-15,
+    "mapping_l2_error": 1.8745099928989395e-16,
+    "max_normalized_shape_l1_error": 3.0184188481996443e-16,
+    "scope": "finite-dimensional algebra only; no physical synthesis claim"
+  },
+  "all_checks_passed": true,
+  "limitation": "These checks verify formulas and finite-dimensional consistency. They do not prove continuum nonexistence, analytic continuation, compactness, or optical implementability."
+}
