@@ -1,0 +1,353 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper,UTF8,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,bm,booktabs,array,siunitx,graphicx,xcolor,tikz,fancyhdr,hyperref}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{192D40}
+\definecolor{accent}{HTML}{006B70}
+\definecolor{soft}{HTML}{EEF5F5}
+\definecolor{muted}{HTML}{566573}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent}
+\ctexset{section={format=\Large\bfseries\color{ink},beforeskip=15pt,afterskip=7pt},subsection={format=\large\bfseries\color{accent},beforeskip=10pt,afterskip=5pt}}
+\setlength{\parindent}{2em}\setlength{\parskip}{3pt}\renewcommand{\arraystretch}{1.32}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{muted}宽波段 PB 光学计算}\fancyhead[R]{\small\color{muted}工作原理与意义}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{15pt}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\key}[1]{\par\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\strut\textbf{#1}\strut}}\par}
+\begin{document}
+\begin{center}
+{\small\color{accent}\bfseries 研究工作说明\par}\vspace{6pt}
+{\LARGE\bfseries\color{ink}宽波段 PB 光学计算系统\par}\vspace{4pt}
+{\large 输入、计算过程、输出及消色差的意义\par}\vspace{8pt}
+{\small\color{muted}基于最新六 H 面理想模型与计算验收结果\quad 2026 年 12 月 2 日}
+\end{center}
+\key{核心结论：该系统是一台固定啁啾模板的光学相关功率计算器。消色差使不同波长在同一物理探测坐标下执行近似相同的运算。}
+\section{研究对象：系统究竟计算什么？}
+本工作不以不同颜色的光斑视觉重合为最终目标，而是指定一个数学任务：测量输入光场与一族具有相同啁啾率、不同空间频率的模板之间的相关功率。整个系统只包含固定 PB 编码、六个混合相位面（$H_1,\ldots,H_6$）、正距离自由传播和探测器；不含中继或机器学习。
+\subsection{输入与预先存储的模板}
+输入是单色、空间相干的一维复振幅光场
+\begin{equation}
+ u(x)=a(x)e^{i\phi(x)},\qquad u\in L^2(\mathbb R),
+\end{equation}
+其中 $a$ 表示振幅包络，$\phi$ 表示空间相位。实际验证采用有限范围的高斯啁啾场及其相干叠加，不代表全部 $L^2$ 输入。固定模板为
+\begin{equation}
+ t(x)=e^{i\pi\gamma x^2},\qquad \gamma=8\times10^6\ \mathrm{m}^{-2}.
+\end{equation}
+模板对应一个已知的二次相位结构；其空间频率随位置线性变化。不同频移版本记为 $t_\nu(x)=t(x)e^{2\pi i\nu x}$。对于可积输入（或以适当的傅里叶意义理解），所求的复相关量为
+\begin{equation}
+ R_u(\nu)=\int_{\mathbb R}u(x)t^*(x)e^{-2\pi i\nu x}\dd x
+ =\F[ut^*](\nu).
+\end{equation}
+这里的相关是\textbf{频移模板相关}，不是一般的空间平移相关或卷积。最终所读出的也不是复数 $R_u$，而是相关功率。
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=4mm, every node/.style={font=\small}, flowbox/.style={draw=accent,rounded corners=2pt,fill=soft,align=center,minimum height=12mm,text width=31mm}]
+\node[flowbox] (in) {输入复场\\$u(x)$};
+\node[flowbox,right=of in] (pb) {PB 模板乘法\\$v=ut^*$};
+\node[flowbox,right=of pb] (h) {六 $H$ 面\\恒尺度傅里叶运算};
+\node[flowbox,right=of h] (out) {平方探测\\128 维功率向量};
+\draw[->,thick,accent] (in)--(pb);\draw[->,thick,accent] (pb)--(h);\draw[->,thick,accent] (h)--(out);
+\end{tikzpicture}\par
+{\small\color{muted}图 1\quad 输入、光学计算与输出的逻辑关系（原理示意）}
+\end{center}
+\newpage
+\section{计算过程与输出的物理意义}
+\subsection{PB 编码：执行模板共轭相乘}
+理想完全偏振转换的 PB 面在指定圆偏振通道写入几何相位 $2\theta(x)$。取
+\begin{equation}
+ \theta(x)=-\frac{\pi\gamma x^2}{2}\pmod\pi,
+ \qquad u(x)\longmapsto v(x)=u(x)e^{-i\pi\gamma x^2}=u(x)t^*(x).
+\end{equation}
+这个操作直接在位置空间执行乘法；若输入具有与模板一致的二次相位，PB 面便将其抵消。此处几何相位的理想实现不意味着真实偏振转换效率必然与波长无关。
+\subsection{混合相位面：执行傅里叶积分}
+后续六个 $H$ 面与自由传播共同近似实现固定尺度的傅里叶变换。定义
+\begin{equation}
+ K=\lambda_0B_0=1.121\times10^{-7}\ \mathrm{m}^2,
+ \quad \lambda_0=560.5\ \mathrm{nm},\quad B_0=200\ \mathrm{mm}.
+\end{equation}
+理想输出场在忽略平方探测不可见的相位后为 $K^{-1/2}R_u(X/K)$，其中 $X$ 是探测器物理坐标。
+\subsection{探测器：输出 128 个相关功率}
+探测窗口为 $[-1,1]\ \mathrm{mm}$，分成 128 个固定像素 $D_j$，像素宽为 $15.625\ \mu\mathrm m$。每个像素对应固定空间频率区间，宽度 $\Delta\nu=\Delta X/K\simeq139.38\ \mathrm{m}^{-1}$。理想数字答案是
+\begin{equation}
+ \boxed{C_{*,j}[u]=\int_{D_j}\frac{1}{K}|R_u(X/K)|^2\dd X,\qquad j=1,\ldots,128.}
+\end{equation}
+输出是非负实向量 $\bm C_*=(C_{*,1},\ldots,C_{*,128})$。系统不读出复相关系数的相位，也不直接输出一个分类标签。
+\subsection{一个可解析的计算例子}
+取输入 $u(x)=e^{-x^2/w^2}e^{i\pi\beta x^2+2\pi ifx}$，则
+\begin{equation}
+ R_u(\nu)=\sqrt{\frac{\pi}{q}}\exp\left[-\frac{\pi^2(\nu-f)^2}{q}\right],
+ \qquad q=w^{-2}-i\pi(\beta-\gamma).
+\end{equation}
+相应的相关功率是以 $\nu=f$ 为中心的高斯分布，其频率方差为
+\begin{equation}
+ \sigma_\nu^2=\frac{1}{4\pi^2w^2}+\frac{w^2(\beta-\gamma)^2}{4}.
+\end{equation}
+在包络宽度 $w$ 和输入功率不变时，$\beta=\gamma$ 对应最窄的相关峰；失配则使峰展宽、峰值下降。峰中心 $X=Kf$ 给出输入空间频率信息。这说明该运算可以用于匹配已知的二次相位结构，但峰宽还依赖 $w$，不能据此唯一反演任意未知输入的啁啾率。
+\newpage
+\section{消色差为什么是计算问题？}
+\subsection{普通光路的输出为什么会因颜色而改变？}
+普通傅里叶透镜的频率坐标与探测器位置满足 $X=\lambda f_L\nu$。即使焦距 $f_L$ 本身不随波长变化，频谱尺度仍随波长变化。例如令 $f_L=200\ \mathrm{mm}$、$\nu=3000\ \mathrm{m}^{-1}$，同一输入的理想谱峰位置如下：
+\begin{center}
+\begin{tabular}{rcc}\toprule
+波长 / nm & 普通透镜峰位 / mm & 恒尺度目标峰位 / mm\\\midrule
+380 & 0.2280 & 0.3363\\
+560.5 & 0.3363 & 0.3363\\
+780 & 0.4680 & 0.3363\\\bottomrule
+\end{tabular}\par\smallskip
+{\small\color{muted}表 1\quad 根据坐标公式计算的示例，不是实验数据。}
+\end{center}
+不同颜色的光虽然携带相同的输入信息，但会把同一个频率分量送至不同像素。因此，以固定像素代表固定频带时，这种变化构成计算错误，而不只是成像视觉上的差异。
+\subsection{六个 $H$ 面如何补偿？}
+理想混合相位面由动态光程相位与几何相位共同构成：
+\begin{equation}
+ \phi_j(x,\lambda)=-\frac{\pi}{\lambda}p_j(\lambda)x^2,
+ \qquad p_j(\lambda)=a_j+b_j\frac{\lambda}{\lambda_0}.
+\end{equation}
+近轴矩阵写为
+\begin{equation}
+ H_j=\begin{pmatrix}1&0\\-p_j&1\end{pmatrix},\quad P(d_j)=\begin{pmatrix}1&d_j\\0&1\end{pmatrix},\quad
+ M_\lambda=P(d_6)H_6\cdots P(d_1)H_1=\begin{pmatrix}A&B\\C&D\end{pmatrix}.
+\end{equation}
+令 $s=\lambda B>0$。Collins 积分给出实际近轴输出强度
+\begin{equation}
+ I_\lambda(X)=\frac{1}{s}\left|\F\!\left[v(x)e^{i\pi A x^2/s}\right]\!\left(\frac Xs\right)\right|^2.
+\end{equation}
+因此，在所采用的模型内，实现一般输入的恒尺度功率谱计算需要
+\begin{equation}
+ \boxed{A(\lambda)\approx0,\qquad \lambda B(\lambda)\approx K.}
+\end{equation}
+$A$ 残差导致额外二次相位和谱形变化，$s-K$ 导致频率坐标的尺度变化。输出二次相位在平方探测中消失，故无需为本任务单独消除它。
+\subsection{从光学指标转向计算指标}
+传统优化可能以波前残差、焦点偏移或矩阵残差为目标。本工作则预先指定独立的数字答案 $\bm C_*[u]$，并以实际光学输出偏离该答案的程度作为最终指标。换言之，消色差不是计算本身，而是实现波长不敏感计算的手段。并非所有光学误差都同样影响计算，评价应以指定的探测输出为准。
+\newpage
+\section{计算误差及实际成效}
+\subsection{误差的定义与解读}
+数字标准直接根据相关积分及像素积分得到，实际光学输出则由角谱传播仿真获得：
+\begin{equation}
+ C_{\lambda,j}[u]=\int_{D_j}I_\lambda^{\mathrm{ASM}}(X)\dd X,\qquad
+ \boxed{\epsilon(\lambda,u)=\frac{\norm{\bm C_\lambda[u]-\bm C_*[u]}_2}{\norm{\bm C_*[u]}_2}.}
+\end{equation}
+该指标在标准输出非零时定义，使用固定物理坐标及绝对功率，不对不同波长分别重配准或重新归一化。$\epsilon=0.8454\%$ 意味着误差向量的欧氏范数约为标准答案范数的 $0.008454$ 倍；它不保证每个像素均有低于 $1\%$ 的相对误差，也不等于分类准确率 $99.1546\%$，更不是波长误差或制造公差。
+\subsection{最新仿真验收结果}
+\begin{center}
+\small
+\begin{tabular}{lrr}\toprule
+指标 & 488--633 nm & 380--780 nm\\\midrule
+6 种代表输入近轴最大误差 & 0.573077\% & 0.714963\%\\
+6 种代表输入角谱最大误差 & 0.561355\% & 0.723954\%\\
+24 种独立输入角谱最大误差 & 0.663536\% & 0.845434\%\\
+30 种输入加密验证组合数 & 3330 & 5820\\
+加密验证最大角谱误差 & 0.663536\% & 0.845434\%\\
+最坏题网格加密变化 & 0.0029193\% & 0.0029487\%\\\bottomrule
+\end{tabular}\par\smallskip
+{\small\color{muted}表 2\quad 据项目《验收结果》整理，两波段使用同一套冻结的六面处方。}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[x=11.2cm,y=0.52cm]
+\foreach \x in {0,.25,.5,.75,1}{\draw[gray!25] (\x,0)--(\x,3.5);\node[below,font=\scriptsize] at (\x,0) {\pgfmathprintnumber{\x}\%};}
+\fill[accent!75] (0,2.0) rectangle (.663536,2.65);
+\fill[accent] (0,.7) rectangle (.845434,1.35);
+\node[left,font=\small] at (0,2.325) {窄带};\node[left,font=\small] at (0,1.025) {全带};
+\node[right,font=\small] at (.663536,2.325) {0.6635\%};\node[right,font=\small] at (.845434,1.025) {0.8454\%};
+\draw[densely dashed,thick,muted] (1,0)--(1,3.5);\node[above,font=\scriptsize] at (1,3.5) {1\% 验收线};
+\end{tikzpicture}\par
+{\small\color{muted}图 2\quad 两个波段的加密采样最大误差（据表 2 重绘）}
+\end{center}
+以上结果说明，在所列测试输入、验证波长及理想无损完全转换模型中，阶段性 $1\%$ 计算误差目标已经通过。加密结果远小于计算误差，支持代表题数值稳定的判断，但不构成连续波长或任意输入的严格保证。
+\newpage
+\section{理论极限与工作的意义}
+\subsection{为什么不能要求绝对零误差？}
+对于有限个仿射焦度二次相位面，若第一面与输入平面共址，则 $B(\lambda)$ 为次数至多 $N-1$ 的多项式。令
+\begin{equation}
+ r_N(\lambda)=\frac{\lambda B(\lambda)}K-1.
+\end{equation}
+有 $\deg r_N\le N$ 且 $r_N(0)=-1$。若在非空连续波段上严格为零，多项式恒等定理将导致矛盾。因此，此限定模型无法在连续波段严格实现恒尺度傅里叶变换。由切比雪夫多项式的区间外极值性质，
+\begin{equation}
+ \sup_{\lambda\in[\lambda_-,\lambda_+]}|r_N(\lambda)|\ge
+ \frac{1}{\left|T_N\!\left(\frac{\lambda_++\lambda_-}{\lambda_+-\lambda_-}\right)\right|}.
+\end{equation}
+这是放宽多项式类的\textbf{尺度误差下界}，并非最终有限像素计算误差下界，也不保证存在满足正间距等约束的光学分解。对当前六面全波段方案，报告尺度残差最大值为 $0.280616\%$，该理论下界为 $0.00633321\%$。两者仅能在尺度指标上比较。实际有限像素误差还依赖输入、离焦、非近轴传播及窗口积分。
+\subsection{研究成果的三个层次}
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \textbf{数学层面：}建立了理想计算算子、波长相关传播算子及计算误差之间的联系，证明了限定模型的严格不可实现性并给出了尺度误差下界。
+\item \textbf{光学层面：}找到无中继、固定六 H 面处方，在跨越超过两倍波长的采样范围内保持同一频率坐标和较高计算精度。
+\item \textbf{计算层面：}通过模板相位乘法、光学传播与平方探测，直接执行一类固定模板的相关功率运算，而不是在电子端逐项求积分。
+\end{itemize}
+\subsection{不能由现有结果推出的结论}
+本研究仍是一维理想相位屏概念验证。尚未证明真实 PB 器件的宽带转换效率、材料色散和累计损耗满足精度要求；尚未证明二维任意输入、连续全带或最少 H 面数量；也没有与普通光学匹配滤波及数字算法比较速度、能耗或综合性能。现有光路总长约 $2.025\ \mathrm m$，通过固定长度相似变换取得，紧凑化尚待研究。在理想共面模型中，PB 模板的二次几何相位还能并入 $H_1$，故不应宣称独立 PB 编码器具有不可替代的器件必要性。
+\key{总结：本工作证明的是，一类明确的光学计算任务能够在宽波段理想无中继系统中以低于 1\% 的采样误差完成，而非提出新的通用计算算法或完成可投入使用的实际器件。}
+\vspace{3pt}
+{\footnotesize\color{muted}\textbf{资料与说明：}依据最新《设计说明.md》《验收结果.md》《README(1).md》及其公开任务参数撰写。解析例子与普通透镜峰位表由数学定义推得；数值验收数据引自原报告，未重新运行其角谱仿真。}
+\newpage
+\section{啁啾模板与现实计算问题的对应}
+目前选择啁啾模板，主要是因为其解析结果容易验证，且能清晰地展示相位匹配机制。这并非专门针对某个实际应用完成的系统设计。其数学结构与以下两类现实任务直接相关。
+\subsection{空间波前曲率与离焦检测}
+对具有近轴二次波前的光束，取
+\begin{equation}
+ u(x)=g(x)\exp\left(\frac{i\pi x^2}{\lambda R}+2\pi ifx\right),
+\end{equation}
+其中 $R$ 为带符号的波前曲率半径。通过固定 PB 模板后有
+\begin{equation}
+ v(x)=g(x)\exp\left[i\pi\left(\frac{1}{\lambda R}-\gamma\right)x^2+2\pi ifx\right].
+\end{equation}
+当 $R=1/(\lambda\gamma)$ 时，残余二次相位为零；对固定高斯包络，相关谱峰达到最窄。因此可据峰宽或中心功率检测特定曲率的匹配程度。单个模板不能从对称峰宽唯一确定失配正负，且包络宽度也会影响结果。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \xx/\lab/\w/\hh in {0/匹配/0.35/1.15,4.9/失配/0.65/0.62,9.8/严重失配/1.0/0.40}{
+ \begin{scope}[shift={(\xx,0)}]
+ \draw[muted!55,->] (0,0)--(4.1,0) node[right,font=\scriptsize] {$X$};
+ \draw[muted!55,->] (0,0)--(0,1.45);
+ \draw[accent,thick,domain=0:4,samples=90] plot (\x,{\hh*exp(-((\x-2)/\w)^2)});
+ \node[font=\small] at (2,1.65) {\lab};
+ \end{scope}}
+\end{tikzpicture}\par
+{\small\color{muted}图 3\quad 固定包络和功率下的模板匹配谱峰示意（非仿真数据）。}
+\end{center}
+特别注意：同一物理曲率 $R$ 在不同波长的输入相位本身不同。此前验收保持 $u(x)$ 不变，证明的是计算算子的近似波长不变性，而不是未经额外标定即可对同一物理曲率得到相同读数。
+\subsection{雷达与通信中的线性调频信号}
+时域线性调频（LFM）信号可写为
+\begin{equation}
+ s(t)=a(t)e^{i\pi\beta_t t^2+2\pi if_0t}.
+\end{equation}
+去啁啾（dechirping）后再作傅里叶变换，得到
+\begin{equation}
+ \F_t[s(t)e^{-i\pi\gamma_t t^2}](f)
+ =\F_t[a(t)e^{i\pi(\beta_t-\gamma_t)t^2}](f-f_0).
+\end{equation}
+当调频率匹配时，输出能量集中于相应的频带。这与雷达、通信中的调频信号检测、频率估计具有共同的数学结构。但是现有装置处理空间坐标 $x$ 而非时间 $t$；若通过固定映射 $t=x/v_0$ 将时间数据编码为空间复振幅，则模板参数需对应为 $\gamma=\gamma_t/v_0^2$。该映射、调制器带宽与数据输入成本尚未设计。因此不能据此声称已实现实际雷达或通信接收机。
+\newpage
+\section{一般化的光学计算能力}
+\subsection{纯相位模板族}
+将固定啁啾推广为 $m(x)=e^{-i\varphi(x)}$，定义乘法算子 $\mathcal M_m u=mu$，以及恒尺度傅里叶算子 $\F_Kv(X)=K^{-1/2}\widehat v(X/K)$。理想计算为
+\begin{equation}
+ \boxed{\C_m[u]_j=\int_{D_j}\left|\F_K\mathcal M_m u(X)\right|^2\dd X.}
+\end{equation}
+PB 决定输入面的相位权重，六 H 面是共同的恒尺度变换模块，探测器则负责模平方及积分。更换固定模板原则上可改变计算任务；不意味着已经制造了可实时编程的 PB 面。
+\begin{center}
+\small
+\begin{tabular}{p{37mm}p{53mm}p{53mm}}\toprule
+模板相位 $\varphi$ & 对应运算 & 潜在应用\\\midrule
+$0$ & 普通傅里叶功率谱 & 频谱分析\\
+$2\pi f_0x$ & 频谱搬移（负载频） & 载频分析\\
+$\pi\gamma x^2$ & 固定啁啾模板相关 & 曲率、调频匹配\\
+$\alpha x^3$ & 三次相位匹配 & 特定高阶像差检测\\
+$\ell\arg(x+iy)$ & 涡旋角向模式选择 & 轨道角动量分析\\
+一般目标相位 & 相位模板相关 & 模式识别\\
+随机相位 & 编码衍射测量 & 相位恢复的测量环节\\\bottomrule
+\end{tabular}\par\smallskip
+{\small\color{muted}表 3\quad 由算子结构导出的潜在计算任务；除啁啾基准外均未在本处方上验证。}
+\end{center}
+离散化时，若 $F$ 表示傅里叶采样矩阵，输出可概括为
+\begin{equation}
+ \bm y=\left|F\operatorname{diag}(\bm m)\bm u\right|^{\odot 2}.
+\end{equation}
+这只是点采样模型；真实固定像素必须积分。$|\cdot|^{\odot2}$ 表示逐元素模平方，不能将输出当成复线性变换。
+\subsection{共同傅里叶模块的普适性与限制}
+理想纯相位乘法在完整 $L^2$ 上为酉算子，因此对有界场算子有
+\begin{equation}
+ \norm{(\mathcal U_\lambda-\F_K)\mathcal M_m}_{\rm op}
+ =\norm{\mathcal U_\lambda-\F_K}_{\rm op}.
+\end{equation}
+这里可先剔除不影响强度的输出相位。等式说明完整空间上的场算子范数与前置酉模板无关，但并未证明该范数很小；微小尺度失配在无限带宽输入空间上也未必具有小算子范数。有限孔径、输入频带、探测积分及参考答案范数会改变任务误差。因此已测得的 $0.8454\%$ 不能直接外推至任意模板。更换模板后应固定数字标准，并独立验收输入空间与波长范围。
+\newpage
+\section{值得进一步研究的计算方向}
+\subsection{二维模式投影与角向模式检测}
+设输入场 $u(r,\theta)=\sum_\ell a_\ell(r)e^{i\ell\theta}$，选取 PB 相位模板 $m=e^{-i\ell_0\theta}$。理想二维傅里叶面中心场为
+\begin{equation}
+ U(0,0)\propto\int_0^\infty\int_0^{2\pi}u(r,\theta)e^{-i\ell_0\theta}r\dd\theta\dd r
+ =2\pi\int_0^\infty a_{\ell_0}(r)r\dd r.
+\end{equation}
+这给出角向模式选择，而非完整径向模式分解。完整投影需要适当的径向复权重；平方读数只给投影模平方。二维任务还要求两个方向均实现恒尺度变换，并重新验证圆孔径、像素与非近轴传播。
+\subsection{高阶波前特征匹配}
+可用圆孔径上的 Zernike 多项式构造多个模板，例如
+\begin{equation}
+ \varphi_{\bm a}(r,\theta)=\sum_{j=1}^M a_jZ_j(r,\theta),\qquad
+ \C_{\bm a}[u]=\mathcal D\F_K\big[u e^{-i\varphi_{\bm a}}\big],
+\end{equation}
+其中 $\mathcal D$ 表示模平方与像素积分。相应任务包括离焦、像散、彗差与球差等结构的匹配检测。当前啁啾仅相当于一维二次相位基准。多模板反演未知系数需要额外测量、可辨识性和噪声分析。
+\subsection{多模板复用与一般化内积计算}
+希望计算多个内积 $y_j=\langle w_j,u\rangle=\int w_j^*(x)u(x)\dd x$ 时，可考虑载频复用的复透射函数
+\begin{equation}
+ m(x)=\sum_{j=1}^M w_j^*(x)e^{2\pi if_jx},\qquad
+ \widehat{mu}(\nu)=\sum_{j=1}^M\F[w_j^*u](\nu-f_j).
+\end{equation}
+若各通道频谱充分分离，则 $\widehat{mu}(f_j)\approx y_j$，探测器在不同通道获得与 $|y_j|^2$ 相关的功率。离散形式对应 $\bm y=W\bm u$ 的模平方读出。
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=5mm, every node/.style={font=\small}, b/.style={draw=accent,fill=soft,rounded corners=2pt,minimum height=12mm,text width=30mm,align=center}]
+\node[b] (u) {输入 $u$};\node[b,right=of u] (m) {多模板\\载频复用};\node[b,right=of m] (h) {恒尺度\\傅里叶模块};\node[b,right=of h] (y) {分通道读出\\$|y_j|^2$};
+\draw[->,accent,thick](u)--(m);\draw[->,accent,thick](m)--(h);\draw[->,accent,thick](h)--(y);
+\end{tikzpicture}\par
+{\small\color{muted}图 4\quad 多内积并行计算概念架构，尚非完成的器件方案。}
+\end{center}
+一般 $m$ 的模长并非常数，不能直接由一个理想纯相位 PB 面精确实现。需要复振幅全息编码、无增益缩放、衍射级选择与串扰控制。有限像素通道积分也不自动等于中心内积模平方；须另行标定或设计。若需要带符号或复数内积，则还需要相干读出或额外测量。
+\newpage
+\section{非光学算例：数字通信同步码识别}
+\subsection{原始数学任务}
+设数字通信系统的标准二进制同步码为 $\bm t=(1,-1,1,1,-1,-1,1,-1)$，接收三组数据 $\bm u$，计算相关值 $R=\sum_{j=1}^8u_jt_j$。对等长 $\pm1$ 序列，若汉明距离为 $d_H$，有 $R=8-2d_H$。
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrrrr}\toprule
+序列 & 1&2&3&4&5&6&7&8&$R$&$|R|^2$\\\midrule
+模板 $\bm t$&1&-1&1&1&-1&-1&1&-1&--&--\\
+输入 A&1&-1&1&1&-1&-1&1&-1&8&64\\
+输入 B&1&-1&-1&1&-1&1&1&-1&4&16\\
+输入 C&1&1&-1&-1&-1&1&1&-1&0&0\\\bottomrule
+\end{tabular}\par\smallskip
+{\small\color{muted}表 4\quad 数字同步码的精确相关答案。}
+\end{center}
+\subsection{如何将数字任务映射到光学运算}
+令八个等宽、不重叠的空间单元为 $Q_j$，宽度 $\Delta x$。定义 $u(x)=u_j$、$m(x)=t_j$（$x\in Q_j$），输入外为零。实际单位振幅可由共同标定因子吸收。利用 $0$ 与 $\pi$ 相位分别编码 $+1$ 与 $-1$；PB 模板执行逐单元乘法 $u_j\mapsto u_jt_j$。理想傅里叶面零频处满足
+\begin{equation}
+ \F[mu](0)=\int m(x)u(x)\dd x=\Delta x\sum_{j=1}^8u_jt_j,
+ \qquad I(0)=\frac{(\Delta x)^2}{K}|R|^2.
+\end{equation}
+在共同的物理标尺下，理想点读数分别对应 $64,16,0$。此处计算内容是数字序列的匹配，而非光束本身的参数检测。
+\begin{center}
+\begin{tikzpicture}[x=0.16cm,y=0.65cm]
+\foreach \yy/\lab/\val in {3/A/64,2/B/16,1/C/0}{
+ \node[left,font=\small] at (0,\yy) {输入 \lab};
+ \fill[accent] (0,\yy-.25) rectangle (\val,\yy+.25);
+ \node[right,font=\small] at (\val,\yy) {\val};}
+\draw[muted!55,->] (0,.4)--(68,.4) node[right,font=\scriptsize] {$|R|^2$};
+\foreach \v in {0,16,32,48,64}{\draw[muted!55] (\v,.35)--(\v,.45);\node[below,font=\scriptsize] at (\v,.35) {\v};}
+\end{tikzpicture}\par
+{\small\color{muted}图 5\quad 理想零频相关功率（省略共同光学比例系数）。}
+\end{center}
+\subsection{固定像素、符号和消色差的实际含义}
+当 $K$ 不随波长改变时，零频附近的固定物理区域对应同一频率区间。理想点读数的共同系数也保持不变。但报告采用 128 个等宽像素覆盖对称窗口，$X=0$ 实际位于两个中心像素的交界；任一有限像素积分并非点值。应以完整积分作为数字标准，或设计中心探测窗口并验证点值近似。输入 C 的零频点值为零，不意味着有限像素功率为零，亦不可用零答案作相对误差分母。平方探测还使 $\bm t$ 与 $-\bm t$ 的零频功率相同，因此只适用于允许全局符号不确定性的匹配；需区分正负相关时，应加入参考场等额外读出。当前算例未使用六 H 处方实际运行，不能宣称误差低于 $1\%$。
+\newpage
+\section{计算能力的边界与课题的进一步定位}
+\subsection{哪些任务能够由当前结构实现？}
+\begin{center}
+\small
+\begin{tabular}{p{54mm}p{89mm}}\toprule
+计算任务 & 当前架构的能力及必要条件\\\midrule
+傅里叶功率谱、单个相位模板频移相关 & 理想结构直接支持；本次仅验证啁啾模板及指定输入。\\
+波前特征匹配、模式投影 & 原理上可推广；二维模式及径向权重需单独设计。\\
+多模板内积 & 需载频复用、复振幅编码及通道串扰验证。\\
+任意矩阵--向量乘法 & 现有单模板结构不能直接实现一般矩阵；多模板方案仅为可能的拓展。\\
+一般卷积、二维边缘检测 & 不能由现有单次傅里叶功率谱直接完成；需要相应的频域滤波及逆变换。\\
+复振幅与带符号相关 & 纯强度探测不能直接取得；需要额外相干测量。\\
+任意输入的相位恢复 & 需要额外编码测量或先验约束，不能由现有单帧读数保证。\\\bottomrule
+\end{tabular}\par\smallskip
+{\small\color{muted}表 5\quad 计算任务与结构限制。}
+\end{center}
+例如，通常的卷积运算要求
+\begin{equation}
+ u*h=\F^{-1}\big[\widehat u\,\widehat h\big].
+\end{equation}
+而当前系统只提供输入面的乘法和一次傅里叶变换的功率读出，缺少频域乘法及逆傅里叶运算。因此不能将模板相关功率等同于一般卷积，也不能将潜在多模板扩展视为已经实现的通用矩阵计算器。
+\subsection{研究对象的合理推广}
+建议将研究定位为\textbf{基于 PB 空间编码的宽波段光学相关与模式投影计算}，以已验证的啁啾模板作为基准，保持无中继架构。一般目标写为
+\begin{equation}
+ \C_m=\mathcal D\F_K\mathcal M_m,
+ \qquad
+ \epsilon(\lambda,u,m)=\frac{\norm{\C_{\lambda,m}[u]-\C_m[u]}_2}{\norm{\C_m[u]}_2}.
+\end{equation}
+先增加一个具有明确数字答案的非光学内积任务（如上述同步码），以有限像素积分为准进行独立验证；再视需求扩展至二维模式或多模板并行计算。所有拓展均应保留固定坐标、固定器件和绝对功率的计算精度定义，并明确输入范围。对于同步码零频单点等特殊任务，还需检查消色差是否真的必要：若允许逐波长标定单个点读数，恒尺度要求可以弱化；本课题的优势针对固定多频带输出及无逐波长重标定的任务。
+\key{最终定位：已有成果是宽波段固定模板相关功率的理想模型概念验证；更广泛的计算价值在于可更换的模板乘法与共同傅里叶模块，而非啁啾这一特定信号本身。}
+\vspace{3pt}
+{\footnotesize\color{muted}\textbf{补充说明：}第 6--10 节依据后续讨论扩展，为解析推导及潜在应用示例，不代表项目新增仿真或实验结果。未补作外部文献调研；同步码答案由所列向量直接计算，示意图为解析或概念绘制。}
+
+\end{document}

@@ -1,0 +1,290 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[a4paper,margin=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,booktabs,tabularx,array,siunitx}
+\usepackage{tikz,pgfplots,xcolor,fancyhdr,hyperref,enumitem}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{233D52}
+\definecolor{accent}{HTML}{216C75}
+\definecolor{muted}{HTML}{5A6670}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=accent,pdftitle={宽波段 PB 光学计算：无中继设计、误差极限与物理验证}}
+\ctexset{section={format=\Large\bfseries\color{ink}},subsection={format=\normalsize\bfseries\color{ink}}}
+\pagestyle{fancy}\fancyhf{}\lhead{宽波段 PB 光学计算}\rhead{研究总结}\cfoot{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{0.25em}
+\setlist{nosep,leftmargin=2em}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\F}{\mathcal F}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\pct}{\,\%}
+\begin{document}
+\begin{center}
+{\color{accent}\small 光学计算与衍射消色差研究\par}\vspace{0.7em}
+{\LARGE\bfseries 宽波段 PB 光学计算\par}\vspace{0.4em}
+{\large 无中继系统的计算任务、理论极限与物理验证\par}\vspace{0.6em}
+{\small 2026 年 12 月 2 日\quad｜\quad 基于现有研究与修订记录的总结}
+\end{center}
+\noindent\rule{\linewidth}{0.6pt}
+\begin{abstract}
+将宽波段衍射消色差重新定义为固定探测坐标上的傅里叶功率谱计算任务。采用 PB 几何相位编码、混合相位面与正距离自由传播构成无中继系统，从传播算子和近轴矩阵推导严格实现条件。对仿射焦度理想模型，证明有限面连续波段严格实现的不可能性，建立尺度误差及特定输入的计算误差下界。进一步引入 N-BK7 材料色散、有限孔径及双偏振 Jones 传播，以固定像素绝对功率评价性能。在 488--633 nm 波段，理想半波双面候选的角谱计算误差为 2.8691\%，但所声明的单层延迟器与未镀膜情景下增至 31.974\%；380--780 nm 的四面候选分别为 14.45\% 和 94.395\%。二维代表题的加密结果确认大误差并非主要由采样不收敛引起。研究建立了计算精度评价体系并排除了指定损耗结构下的部分方案，但尚未实现满足示例 5\% 指标的非理想宽波段器件。
+\end{abstract}
+\noindent\textbf{关键词：} PB 几何相位；光学计算；傅里叶功率谱；消色差；Jones 矩阵；角谱法
+\section{研究目标与计算任务}
+研究不以不同波长产生相似图像为终点，而要求同一套固定器件对相同输入执行同一数学运算，并与独立数字标准比较。现阶段选取具有固定载频的傅里叶功率谱分析，而非复振幅重建或机器学习。其应用意义在于固定位置的空间频率读出；PB 线性载频仅实现频移，当前尚未证明它相对于普通光栅的独特计算优势。
+
+设 $u(x)$ 为相干复振幅，PB 编码取 $\theta(x)=\pi f_e x$（模 $\pi$），$f_e=1000\,\mathrm{m}^{-1}$。指定理想转换支路，定义
+\begin{equation}
+ v(x)=\mathcal E[u](x)=u(x)\e^{2\pi\ii f_e x},\qquad
+ \widehat v(\nu)=\widehat u(\nu-f_e),
+ \quad \widehat u(\nu)=\int u(x)\e^{-2\pi\ii\nu x}\dd x .
+\end{equation}
+固定尺度 $K=\lambda_0 B_0=5.605\times10^{-8}\,\mathrm{m}^2$，其中 $\lambda_0=560.5\,\mathrm{nm}$、$B_0=100\,\mathrm{mm}$。理想一维计算结果为
+\begin{equation}\label{eq:task}
+ \boxed{\mathcal C_*[u](X)=K^{-1}|\widehat u(X/K-f_e)|^2.}
+\end{equation}
+二维推广的功率密度系数为 $K^{-2}$。相机只能直接读取强度而非复场，因此不声称完成复值傅里叶变换。
+\newpage
+\subsection{固定像素评价标准}
+一维探测窗口为 $\Omega=[-1,1]\,\mathrm{mm}$，分成 $m=128$ 个固定像素 $D_k$（宽 $15.625\,\mu\mathrm m$）。对于双偏振输出，定义
+\begin{align}
+ p_k^*&=\int_{D_k}\mathcal C_*[u](X)\dd X,\\
+ p_{\lambda,k}&=\int_{D_k}(|E_+(X)|^2+|E_-(X)|^2)\dd X,\\
+ \epsilon(\lambda,u)&=\frac{\norm{\bm p_\lambda-\bm p^*}_2}{\norm{\bm p^*}_2}.
+\end{align}
+要求 $\norm{\bm p^*}_2>0$，比较时保持输入、像素坐标和功率标尺固定。对指定波段 $\Lambda$ 与输入族 $\mathcal X$，自然的研究目标为 $\sup_{\lambda\in\Lambda,\,u\in\mathcal X}\epsilon(\lambda,u)$；现有结果只给出有限测试集上的采样最大值。5\% 为报告选用的示例筛选指标，不是已给定的原始课题硬性验收线。
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=0.91,every node/.style={font=\small},box/.style={draw=ink,rounded corners=2pt,minimum height=10mm,align=center,fill=accent!5}]
+\node[box] (a) at (0,0) {输入复场\\$u$};
+\node[box] (b) at (2.65,0) {PB 编码\\$\mathcal E$};
+\node[box] (c) at (6.1,0) {混合相位面与传播\\$P_N H_N\cdots P_1H_1$};
+\node[box] (d) at (10.1,0) {强度探测\\$\bm p_\lambda$};
+\node[box] (e) at (6.1,-1.7) {独立数字标准\\$\bm p^*$};
+\node[box] (f) at (10.1,-1.7) {计算误差\\$\epsilon$};
+\draw[->,thick] (a)--(b);\draw[->,thick](b)--(c);\draw[->,thick](c)--(d);
+\draw[->,thick](a.south)|-(e.west);\draw[->,thick](e)--(f);\draw[->,thick](d)--(f);
+\end{tikzpicture}
+
+{\small 图 1\quad 无中继计算任务及评价流程（原理示意）。}
+\end{center}
+\section{无中继系统的物理模型}
+\subsection{自由传播与混合相位}
+去掉全局轴上相位，均匀空气中的标量角谱传播核为
+\begin{equation}
+ H_z(\nu)=\exp\left\{\frac{2\pi\ii z}{\lambda}
+ \left[\sqrt{1-\lambda^2\nu^2}-1\right]\right\}.
+\end{equation}
+近轴展开为 $-\pi z\lambda\nu^2-\pi z\lambda^3\nu^4/4-\pi z\lambda^5\nu^6/8+\cdots$（指数中的实相位）。PB 相位不显含波长，却不能自动消去自由传播的色散：前者在位置空间局域相乘，后者在频率空间相乘。
+
+对普通光程项 $W_j=-a_jx^2/2$ 与几何相位 $2\sigma_j\theta_j=-\pi b_jx^2/\lambda_0$，理想混合相位为
+\begin{equation}
+ \phi_j=-\frac{\pi x^2}{\lambda}p_j(\lambda),\qquad p_j=a_j+b_j\lambda/\lambda_0 .
+\end{equation}
+对应近轴矩阵（坐标为 $(x,\alpha)$）
+\begin{equation}
+ H_j=\begin{pmatrix}1&0\\-p_j&1\end{pmatrix},\quad
+ P_j=\begin{pmatrix}1&d_j\\0&1\end{pmatrix},\quad
+ M=P_NH_N\cdots P_1H_1=\begin{pmatrix}A&B\\C&D\end{pmatrix},\quad d_j>0.
+\end{equation}
+所有设计只允许 H 面和正距离传播，不含中继。第一面位于输入平面，只改变入射曲率而不改变总矩阵第二列；后续各面共同调节频谱尺度与离焦。
+\newpage
+\subsection{固定尺度傅里叶计算的矩阵条件}
+由 Collins 积分（$s=\lambda B\ne0$），去掉不影响强度的输出二次相位，可写为
+\begin{equation}
+ I_\lambda(X)=|s|^{-1}\left|\F\left[v(x)\e^{\ii\pi Ax^2/s}\right](X/s)\right|^2.
+\end{equation}
+对一般复输入在固定坐标上实现式 \eqref{eq:task}，需要
+\begin{equation}\boxed{ A(\lambda)=0,\qquad \lambda B(\lambda)=K.}\end{equation}
+单面有 $A=1-d_1p_1$、$B=d_1$，无法利用焦度改变尺度色散。双面则有
+\begin{equation}
+ B=d_1+d_2-d_1d_2p_2,\qquad A=1-d_2p_2-Bp_1 .
+\end{equation}
+由此可知两个约束相互耦合；增加 H 面提供自由度，但并不自动保证整体计算精度。给定初始 $M=I$，多面矩阵可按 $C\gets C-pA$、$D\gets D-pB$、$A\gets A+dC$、$B\gets B+dD$ 递推。
+\section{理想仿射模型的数学极限}
+\subsection{严格不可实现性与尺度下界}
+若所有焦度关于 $\lambda$ 仿射且间距固定，矩阵元素均为多项式，且 $\deg B\le N-1$。若连续波段上 $\lambda B=K$，则该多项式等式恒成立；代入 $\lambda=0$ 得 $K=0$，矛盾。进一步，$AD-BC=1$，若 $A\equiv0$ 则 $BC\equiv-1$，多项式 $B,C$ 必须为非零常数。故非恒定尺度补偿与严格零离焦无法同时实现。
+
+令 $r(\lambda)=\lambda B/K-1$，则 $\deg r\le N$、$r(0)=-1$。记波段端点 $\lambda_-,\lambda_+$，由切比雪夫区间外极值性质得到
+\begin{equation}
+ \norm{r}_\infty\ge\delta_N=\frac{1}{\left|T_N\!\left(\frac{\lambda_++\lambda_-}{\lambda_+-\lambda_-}\right)\right|} .
+\end{equation}
+放宽多项式空间的等号解为 $r_*(\lambda)=-T_N((2\lambda-\lambda_+-\lambda_-)/(\lambda_+-\lambda_-))/T_N(- (\lambda_++\lambda_-)/(\lambda_+-\lambda_-))$。令相对半带宽 $h=(\lambda_+-\lambda_-)/(\lambda_++\lambda_-)$，窄带极限 $\delta_N\sim 2^{1-N}h^N$。该下界并不保证满足正距离、有限焦度及离焦约束的矩阵因式分解可实现。
+\subsection{从光学残差到计算误差上界}
+设 $s>0$，$\F_s v=s^{-1/2}\widehat v(X/s)$，$G=1/2+X\partial_X$。在相关范数有限的条件下，利用酉性和膨胀群积分可得
+\begin{equation}
+ \Delta:=\norm{\F_s(\e^{\ii\pi Ax^2/s}v)-\F_Kv}_2
+ \le \frac{\pi|A|}{s}\norm{x^2v}_2+\left|\log\frac{s}{K}\right|\norm{G\F_Kv}_2.
+\end{equation}
+因 $\norm{|U|^2-|V|^2}_1\le(\norm U_2+\norm V_2)\norm{U-V}_2$，有 $\norm{I_\lambda-I_*}_1\le2\norm v_2\Delta$。像素积分满足 $\norm{\bm p-\bm p^*}_2\le\norm{I_\lambda-I_*}_{L^1(\Omega)}$，因而理想标量模型的像素相对误差可由 $2\norm v_2\Delta/\norm{\bm p^*}_2$ 控制。最后一步是由源报告的强度界直接推出的像素化形式。尺度误差与最终计算误差并非同一个量。
+\newpage
+\subsection{针对特定输入的计算误差下界}
+取编码后的倾斜高斯场 $v(x)=\e^{-x^2/w^2}\e^{2\pi\ii fx}$，实际与理想强度中心分别为 $\mu=sf$ 与 $\mu_0=Kf$，理想方差 $\sigma_0^2=K^2/(4\pi^2w^2)$。实际强度总关于 $\mu$ 对称，其离焦只改变宽度。因此理想强度关于 $\mu$ 的奇分量无法被消去。将其投影到奇函数子空间得到全平面相对 $L^2$ 误差下界
+\begin{equation}
+ \epsilon_{\mathbb R}\ge\sqrt{\frac{1-\exp[-(\mu-\mu_0)^2/\sigma_0^2]}{2}},\qquad
+ \sup_{\lambda\in\Lambda}\epsilon_{\mathbb R}\ge
+ \sqrt{\frac{1-\exp[-(2\pi wf\delta_N)^2]}{2}} .
+\end{equation}
+取 $w=100\,\mu\mathrm m$、$f=6000\,\mathrm{m}^{-1}$，若要求全平面误差低于 1\%，则 488--633 nm 至少需 3 面、380--780 nm 至少需 4 面。这只是理想模型的必要条件，不能作为有限相机或真实材料模型的充分面数。
+\section{物理修订：材料与偏振传播}
+\subsection{材料色散与逐面参数}
+修订模型取 N-BK7 二次薄面形与图案化液晶 PB 层共址构成 H 模块。若厚度差 $h(r)=-\kappa r^2/2$，则完全转换支路焦度为
+\begin{equation}
+ p(\lambda)=a\,g(\lambda)+b\lambda/\lambda_0,\quad
+ a=\kappa[n_g(\lambda_0)-1],\quad
+ g(\lambda)=\frac{n_g(\lambda)-1}{n_g(\lambda_0)-1}.
+\end{equation}
+折射率使用 N-BK7 的 Sellmeier 公式 $n_g^2=1+\sum_{k=1}^3 B_k\lambda^2/(\lambda^2-C_k)$（$\lambda$ 以 $\mu\mathrm m$ 为单位），系数为
+\begin{align*}
+ (B_1,B_2,B_3)&=(1.03961212,0.231792344,1.01046945),\\
+ (C_1,C_2,C_3)&=(0.00600069867,0.0200179144,103.560653).
+\end{align*}
+候选取清孔半径 $R=1\,\mathrm{mm}$、$|a|,|b|\le50\,\mathrm{m}^{-1}$，对应最大矢高约 $48.3\,\mu\mathrm m$、最大面形斜率约 $0.097$、PB 边缘最细周期约 $11.21\,\mu\mathrm m$。这只是声明的工程筛选范围，不是加工验收。以窄带双面候选为例：
+\begin{center}\small
+\begin{tabular}{crrrrrr}\toprule
+面 & $a$ / m$^{-1}$ & $b$ / m$^{-1}$ & $d$ / mm & 矢高 / $\mu$m & 斜率 & PB 周期 / $\mu$m\\\midrule
+H1 &25.8881&$-13.9054$&36.6792&24.9881&0.04998&40.3081\\
+H2 &$-50.0000$&46.1542&56.0041&48.2618&0.09652&12.1441\\\bottomrule
+\end{tabular}
+\end{center}
+H2 动态焦度达到约束边界，且动态相位与 PB 相位强抵消；净焦度小不意味着实际面形与相位纹理弱。H 模块数也不能等同于真实界面数或液晶层数。
+\newpage
+\subsection{双偏振 Jones 模型与损耗}
+圆偏振基底中采用源报告的手性约定：
+\begin{equation}
+ J(\theta,\delta)=\begin{pmatrix}
+ \cos(\delta/2)&\ii\sin(\delta/2)\e^{-2\ii\theta}\\
+ \ii\sin(\delta/2)\e^{2\ii\theta}&\cos(\delta/2)
+ \end{pmatrix},\qquad \delta(\lambda)=\frac{2\pi\Delta n(\lambda)t}{\lambda}.
+\end{equation}
+只有 $\delta=\pi$（模 $2\pi$）时才完全转换手性。非理想支路可能在后续面重新转换并发生相干干涉，故不能把整个系统简化为单路径转换效率乘积。本次采用 $\delta=\pi\lambda_0/\lambda$ 的常双折射单层情景，不代表某款实测液晶。每个 H 计入两个未镀膜空气--玻璃界面；法向反射率 $\rho=[(n_g-1)/(n_g+1)]^2$，对应模块功率透过率 $(1-\rho)^2$。未计吸收、散射、多重反射、编码器附加损耗和真实探测器量子效率。
+
+对 $M=N+1$ 个 PB 元件，若相对半波的延迟误差均不超过 $e$（小误差范围），无增益级联的望远镜估计给出保守的偏振误差贡献
+\begin{equation}
+ \epsilon_{\rm pol}\le\frac{4MP}{\norm{\bm p^*}_2}\sin(e/4)\lesssim\frac{MPe}{\norm{\bm p^*}_2},
+\end{equation}
+其中 $P$ 为输入功率；该界针对与理想半波基线的差异，不能保证基线自身精确。它是误差预算的充分条件而非必要工艺条件。
+\subsection{修订后的可实现性与损耗下界}
+Sellmeier 模型的矩阵元素不再是关于波长的多项式，旧切比雪夫界及必要面数不能直接沿用。对指定单支路薄屏模型，可将代数函数 $n_g(\lambda)$ 沿避开分支点与极点的复路径延拓至零波长邻域，其任一分支在零点有限。有限矩阵乘积的 $B$ 亦有限；若可见波段开区间上 $B=K/\lambda$，解析恒等性将与零点极点矛盾。因此该指定模型仍不能严格实现连续波段恒尺度运算，但尚无新的紧尺度误差下界，也不构成任意 Jones 系统的不可能性证明。
+
+另一方面，若被动系统总输出功率至多 $TP$，目标像素总功率 $P^*=\sum_kp_k^*$，由 Cauchy--Schwarz 得到
+\begin{equation}\label{eq:loss}
+ \boxed{\epsilon\ge\frac{\max(0,P^*-TP)}{\sqrt m\norm{\bm p^*}_2}},\qquad T\le[1-\rho(\lambda)]^{2N}.
+\end{equation}
+指定未镀膜模型下，双面候选的损耗下界约为 7\%，超过 5\% 示例门槛；增加面数使该损耗约束更严。在报告所测试的任务与未镀膜结构中，$N\ge2$ 不可能满足该门槛。该结论不外推至增透膜或其他器件实现。
+\section{数值设计与结果}
+修订设计对两个波段分别比较 $N=1,2,3,4$，间距可变且至少 $5\,\mathrm{mm}$、总长约 30--200 mm；以固定像素功率误差为目标，四个独立初值、17 个设计波长、401 个近轴验证波长。角谱每组计算 9 波长和 3 输入（高斯、倾斜高斯、相干双峰）。局部优化候选并非全局最优，离散波长最大误差也不是连续区间证书。
+\newpage
+\begin{center}
+\small\textbf{表 1\quad 一维设计误差比较（采样最大值）}\par\vspace{0.3em}
+\small
+\begin{tabular}{lrrrrrr}\toprule
+设计 & 总长/mm & ABCD/\% & 无色散 ASM/\% & 理想半波 ASM/\% & Jones ASM/\% & 损耗界/\%\\\midrule
+窄带 1 &100.58&37.085&37.182&37.083&35.726&3.6851\\
+窄带 2 &92.683&2.8717&4.9579&2.8691&31.974&7.061\\
+窄带 3 &83.112&2.088&4.5045&2.084&50.443&10.154\\
+窄带 4 &66.449&1.8346&4.6611&1.8271&52.74&12.987\\\midrule
+全带 1 &94.328&69.01&69.719&69.01&75.856&3.8114\\
+全带 2 &92.041&22.895&29.547&22.892&83.91&7.2921\\
+全带 3 &82.4&16.598&24.964&16.592&93.728&10.471\\
+全带 4 &66.342&14.46&24.427&14.45&94.395&13.374\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\footnotesize 注：ABCD 为材料色散单支路模型；无色散 ASM 使用同处方但令材料色散消失；理想半波 ASM 保留材料色散；Jones ASM 为单层延迟失配与未镀膜情景。各列最大值未必出现在同一输入或波长，不宜相减作为严格误差分解。}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.95\linewidth,height=6.4cm,ybar,bar width=7pt,ymin=0,ymax=108,
+ symbolic x coords={N1,N2,N3,N4,V1,V2,V3,V4},xtick=data,
+ xticklabels={窄1,窄2,窄3,窄4,全1,全2,全3,全4},ylabel={相对像素误差 / \%},
+ ymajorgrids=true,grid style={gray!20},legend style={at={(0.5,1.02)},anchor=south,legend columns=3,font=\footnotesize,draw=none},tick label style={font=\small},enlarge x limits=0.09]
+\addplot[fill=accent!75,draw=accent] coordinates {(N1,37.083)(N2,2.8691)(N3,2.084)(N4,1.8271)(V1,69.01)(V2,22.892)(V3,16.592)(V4,14.45)};
+\addplot[fill=ink!75,draw=ink] coordinates {(N1,35.726)(N2,31.974)(N3,50.443)(N4,52.74)(V1,75.856)(V2,83.91)(V3,93.728)(V4,94.395)};
+\addplot[fill=gray!40,draw=gray] coordinates {(N1,3.6851)(N2,7.061)(N3,10.154)(N4,12.987)(V1,3.8114)(V2,7.2921)(V3,10.471)(V4,13.374)};
+\legend{理想半波 ASM,Jones ASM,损耗下界}
+\draw[dashed,thick,accent] (axis cs:N1,5)--(axis cs:V4,5);
+\end{axis}
+\end{tikzpicture}
+
+{\small 图 2\quad 由修订数值表重新绘制的误差比较；虚线为 5\% 示例门槛。}
+\end{center}
+\subsection{结果的物理解释}
+窄带理想材料模型双面已低于 5\%，继续增至四面仅降至 1.8271\%；引入非理想偏振与未镀膜界面后，双面为 31.974\%，四面反升至 52.74\%。全带理想四面亦未达到 5\%，非理想四面误差达到 94.395\%。这表明增加自由度可以改善理想相位计算，却可能恶化实际器件情景下的综合性能。
+
+理想增透对照（仍含偏振失配）下，窄带双面误差为 20.533\%，窄带四面为 37.336\%；全带双面和四面分别为 84.043\%、97.759\%。因此仅消除界面反射仍不足以解决问题。高误差情景中增加错误位置的光功率反而可能使误差增大，不能据此推断吸收有益。
+\newpage
+\section{角谱算法验证与二维加密}
+一维主网格使用 16 mm 窗口、65536 点，检查解析 Fourier 积分、固定像素积分、Jones 酉性及 Fresnel 对 Collins/ABCD 的一致性。报告记录如下（均为相对量或矩阵残差，不乘百分数）：
+\begin{center}\small
+\begin{tabularx}{0.92\linewidth}{Xr}\toprule
+检查项目 & 最大差异或残差\\\midrule
+Jones 酉性 & $4.44\times10^{-15}$\\
+直接 Fourier 对照 & $3.62\times10^{-16}$\\
+像素积分阶数差 & $5.66\times10^{-13}$\\
+代表处方 Fresnel 对 ABCD 像素误差 & $2.65\times10^{-6}$\\
+各候选最坏题网格加密差 & $2.43\times10^{-5}$\\
+各候选最坏题扩窗差 & $1.78\times10^{-7}$\\\bottomrule
+\end{tabularx}
+\end{center}
+在 36 项相同 Jones 光路的配对检查中，完整角谱与 Fresnel 输出差异最大为 0.95048\%。因此，本情景中数十个百分点的计算误差不能主要归因于近轴截断或一维网格误差。
+
+二维使用径向 H、圆孔径及 $64\times64$ 固定像素，输入为上述一维场乘 $y$ 向高斯，使用 $\nu_x^2+\nu_y^2$ 的完整角谱核与双偏振传播。初次 $2048\to4096$ 网格加密时，四面候选部分题变化明显；随后对两个代表题采用固定 8 mm 窗口的 $4096^2$ 与 $8192^2$ 网格比较，并对 6 mm/$6144^2$ 与 8 mm/$8192^2$ 固定间距扩窗比较。最新数据为：
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+设计 / 波长 / 输入 & 计算误差/\% & 加密差/\% & 扩窗差/\% & 0.1\% 数值检查\\\midrule
+全带 4 / 380 nm / 1 &95.4897&0.0564568&$1.88456\times10^{-5}$&通过\\
+窄带 4 / 488 nm / 2 &51.0297&0.0116669&$2.21546\times10^{-5}$&通过\\\bottomrule
+\end{tabular}
+\end{center}
+数值稳定与设计合格是两个不同概念。两题通过采样检查，但均远超 5\% 计算指标；其余波长、输入以及一般二维图像不能自动继承本次收敛结论。
+\section{结论与下一步}
+本阶段的成果是把消色差问题变成了可定义、可评分、可证伪的光学计算任务；建立无中继模型，明确尺度、离焦与计算误差之间的关系，并在指定非理想情景下识别出偏振失配及损耗的关键限制。该研究没有取得满足宽波段计算精度要求的真实器件，否定性结果本身应如实呈现。
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{p{0.31\linewidth}X}\toprule
+已完成 & 仍待解决\\\midrule
+固定像素任务、独立数字标准、无中继架构 & PB 载频编码相对于其他方案的实际计算优势；更一般输入的任务保证\\
+理想模型不可实现性与误差界；指定材料单支路证明与损耗界 & 材料模型的紧计算误差下界、全局最优设计、最少充分面数\\
+一维仿真验证、两个二维代表题加密 & 实测 Jones 透射谱、增透与厚度模型、完整二维验证及台架实验\\\bottomrule
+\end{tabularx}
+\end{center}
+下一步优先确定真实 PB 器件的复 Jones 透射谱及镀膜损耗，再在既定计算任务和误差门槛下重新评估两至四面系统，而不是继续堆叠 H 面。
+\newpage
+\section*{资料与复现说明}
+\small
+\addcontentsline{toc}{section}{资料与复现说明}
+本文整理自下列项目内部材料，后两份结果以最新二维加密记录为准。所有性能数值均来自提供的文字报告；未取得源码、原始数组或引用的图片，未独立重跑仿真。图 1 为本文绘制的示意图，图 2 为源表数值重绘，不冒充原始光场图。
+\begin{enumerate}
+\item 《研究报告.md》：理想模型历史基准及其数学误差界。
+\item 《物理审查与修订报告.md》：材料与 Jones 模型、物理约束及理论修订。
+\item 《修订数值结果.md》：一维候选、器件情景和初始二维诊断。
+\item 《实际执行与二维加密.md》：最新两个代表题的加密及扩窗结果。
+\item 《README.md》：执行入口、数据清单及复现命令。
+\end{enumerate}
+\subsection*{原项目复现入口}
+以下命令摘录自项目 README（节选），需在包含原始 \texttt{src} 和依赖的物理修订目录运行；本报告不附带未提供的代码和数据。
+\begin{verbatim}
+python src/physical.py
+python src/verify.py
+python src/engineering.py
+python src/model_difference.py
+python src/two_dimensional.py
+python src/refine2d.py
+python src/report.py
+python src/converge2d.py --design visible_4 --nm 380 --case 1 --N 8192 --check
+python src/converge2d.py --design narrow_4 --nm 488 --case 2 --N 8192
+python src/finalize_runs.py
+python src/execution_audit.py
+\end{verbatim}
+原报告的 648 条一维评分、处方、像素数组及哈希见 \texttt{wave.csv}、\texttt{designs.json}、\texttt{outputs.npz} 。运行哈希另见 \texttt{execution\_inventory.json}。上述原始文件未随材料上传。
+\subsection*{源报告引用的外部资料}
+下列文献与厂商数据沿用源报告提供的链接，本次未独立检索核对。
+\begin{enumerate}
+\item Piccirillo 等，柱面 PB 相位研究，\href{https://arxiv.org/abs/1703.01118}{arXiv:1703.01118}。
+\item Komanduri 等，宽带延迟器研究，\href{https://doi.org/10.1364/OE.21.000404}{doi:10.1364/OE.21.000404}。
+\item Matsushima 与 Shimobaba，带限角谱传播方法，\href{https://doi.org/10.1364/OE.17.019662}{doi:10.1364/OE.17.019662}。
+\item SCHOTT，\href{https://media.schott.com/api/public/content/41e799d0bf874807a0bb8e702fbb75b5?v=54856406}{N-BK7 光学玻璃数据表}。
+\end{enumerate}
+\subsection*{AI 参与声明}
+本次总结由 ChatGPT（GPT-6.2）根据用户提供的项目材料整理，生成 LaTeX 源码并编译检查。既有仿真及此前 AI 交互的原始记录并未随材料提供，其具体分工和人工判断应由项目组依据真实记录补充，不在此虚构。
+\end{document}

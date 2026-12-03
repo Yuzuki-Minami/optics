@@ -1,0 +1,5 @@
+N=4096 488nm input=2 H1: power=0.916095 edge=7.43e-15 tail=7.2e-15
+N=4096 488nm input=2 H2: power=0.839229 edge=6.54e-15 tail=8.87e-15
+N=4096 488nm input=2 H3: power=0.768813 edge=6.42e-15 tail=9.39e-15
+N=4096 488nm input=2 H4: power=0.703829 edge=7.43e-09 tail=0.0076
+RESULT {"N": 4096, "span": 0.008, "nm": 488.0, "input": 2, "error": 0.5103025979099118, "throughput": 0.7038286346387045, "seconds": 26.173069099895656, "planes": [{"H": 1, "total_power": 0.9160945420043328, "edge_fraction": 7.434510959101942e-15, "spectral_tail_channels": [7.1792396106262e-15, 7.196119135470976e-15]}, {"H": 2, "total_power": 0.8392292348240548, "edge_fraction": 6.536105477854091e-15, "spectral_tail_channels": [8.649631499189264e-15, 8.872778543639624e-15]}, {"H": 3, "total_power": 0.76881332608957, "edge_fraction": 6.41784107475556e-15, "spectral_tail_channels": [9.394514472151354e-15, 8.548273040699747e-15]}, {"H": 4, "total_power": 0.7038286346387045, "edge_fraction": 7.433172989314212e-09, "spectral_tail_channels": [0.007596857316187172, 2.8697188248486403e-07]}], "design": "narrow_4"}

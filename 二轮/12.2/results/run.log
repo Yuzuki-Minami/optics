@@ -1,0 +1,25 @@
+{'band': 'narrow', 'N': 1, 'scale_bound': np.float64(0.12934879571810884), 'scale_max': 1.258697591436218, 'A_max': 0.0, 'calc_max': 1.1143113902548818, 'det_error': 0.0}
+{'band': 'narrow', 'N': 2, 'scale_bound': np.float64(0.008436128376808651), 'scale_max': 0.012587269817218583, 'A_max': 0.011203524943967924, 'calc_max': 0.03560597883137634, 'det_error': 4.440892098500626e-16}
+{'band': 'narrow', 'N': 3, 'scale_bound': np.float64(0.0005479126537750438), 'scale_max': 0.01011427033572454, 'A_max': 0.00397722910477305, 'calc_max': 0.02856198986877076, 'det_error': 1.1102230246251565e-15}
+{'band': 'narrow', 'N': 4, 'scale_bound': np.float64(3.558539727043607e-05), 'scale_max': 0.008992966415231063, 'A_max': 0.0024955117957767836, 'calc_max': 0.02537488325291669, 'det_error': 1.5543122344752192e-15}
+{'band': 'narrow', 'N': 5, 'scale_bound': np.float64(2.311172037970095e-06), 'scale_max': 0.008537660262849966, 'A_max': 0.002150062184186341, 'calc_max': 0.024082150489778166, 'det_error': 1.887379141862766e-15}
+{'band': 'narrow', 'N': 6, 'scale_bound': np.float64(1.5010416061466113e-07), 'scale_max': 0.008269837220118093, 'A_max': 0.0019435235343032153, 'calc_max': 0.02332212768260318, 'det_error': 2.220446049250313e-15}
+{'band': 'visible', 'N': 1, 'scale_bound': np.float64(0.3448275862068966), 'scale_max': 1.7832292595896524, 'A_max': 0.0, 'calc_max': 1.1145191442330262, 'det_error': 0.0}
+{'band': 'visible', 'N': 2, 'scale_bound': np.float64(0.0632111251580278), 'scale_max': 0.10472739428766209, 'A_max': 0.07561722290023809, 'calc_max': 0.31418588436099515, 'det_error': 4.440892098500626e-16}
+{'band': 'visible', 'N': 3, 'scale_bound': np.float64(0.011254164040695059), 'scale_max': 0.08190889321488348, 'A_max': 0.029311923834745013, 'calc_max': 0.24268587850647194, 'det_error': 9.992007221626409e-16}
+{'band': 'visible', 'N': 4, 'scale_bound': np.float64(0.002001822459166826), 'scale_max': 0.07280510664300521, 'A_max': 0.01844008201005387, 'calc_max': 0.21453216136112468, 'det_error': 1.5543122344752192e-15}
+{'band': 'visible', 'N': 5, 'scale_bound': np.float64(0.0003560614679451534), 'scale_max': 0.06911576581322976, 'A_max': 0.015851469780407745, 'calc_max': 0.2031948001166703, 'det_error': 1.9984014443252818e-15}
+{'band': 'visible', 'N': 6, 'scale_bound': np.float64(6.333211483019944e-05), 'scale_max': 0.06700299457837533, 'A_max': 0.014263035145260783, 'calc_max': 0.19672286173710965, 'det_error': 2.4424906541753444e-15}
+wave narrow 1
+wave narrow 2
+wave narrow 3
+wave narrow 4
+wave narrow 5
+wave narrow 6
+wave visible 1
+wave visible 2
+wave visible 3
+wave visible 4
+wave visible 5
+wave visible 6
+DONE

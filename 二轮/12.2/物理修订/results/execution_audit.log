@@ -1,0 +1,120 @@
+{
+  "one_dimensional_scores": 648,
+  "previous_surfaces_audited": 42,
+  "saved_1d_arrays": 650,
+  "analytic_checks": {
+    "jones_unitarity": 4.440892098500626e-15,
+    "half_wave_conversion": 0.0,
+    "direct_Fourier": [
+      2.9188703535260267e-16,
+      1.9546013336349346e-16,
+      3.6161577117434195e-16
+    ],
+    "pixel_quadrature": [
+      4.429222018033081e-14,
+      4.4335652142585905e-14,
+      5.657949744232704e-13
+    ],
+    "Fresnel_ABCD_pixels": 2.652325027921505e-06,
+    "n_BK7_587_6": 1.5167984379050088,
+    "retardance_assumption": "delta=pi*lambda0/lambda; constant birefringence scenario, not a fitted LC material"
+  },
+  "completed_fine_2d_runs": [
+    {
+      "design": "narrow_4",
+      "N": 4096,
+      "span": 0.008,
+      "nm": 488.0,
+      "input": 2,
+      "error": 0.5103025979099118,
+      "seconds": 26.173069099895656
+    },
+    {
+      "design": "narrow_4",
+      "N": 6144,
+      "span": 0.006,
+      "nm": 488.0,
+      "input": 2,
+      "error": 0.5102973721585125,
+      "seconds": 50.29254840000067
+    },
+    {
+      "design": "narrow_4",
+      "N": 8192,
+      "span": 0.008,
+      "nm": 488.0,
+      "input": 2,
+      "error": 0.5102972692344951,
+      "seconds": 103.17577950004488
+    },
+    {
+      "design": "visible_4",
+      "N": 4096,
+      "span": 0.008,
+      "nm": 380,
+      "input": 1,
+      "error": 0.9548788196053651,
+      "seconds": 25.310396899934858
+    },
+    {
+      "design": "visible_4",
+      "N": 6144,
+      "span": 0.006,
+      "nm": 380,
+      "input": 1,
+      "error": 0.9548972363484087,
+      "seconds": 56.49655989999883
+    },
+    {
+      "design": "visible_4",
+      "N": 8192,
+      "span": 0.008,
+      "nm": 380,
+      "input": 1,
+      "error": 0.9548972327609178,
+      "seconds": 95.05829980003182
+    }
+  ],
+  "source_hashes": [
+    {
+      "path": "src\\converge2d.py",
+      "sha256": "1790696cfb358504fb7cd781e6b1d7db00ee7e3a55ed81b6577fa602f8d31f64"
+    },
+    {
+      "path": "src\\engineering.py",
+      "sha256": "ada2d0a9fe503c9474e51a4347346cd55e12e669b82142333810bac7f4e73dfe"
+    },
+    {
+      "path": "src\\execution_audit.py",
+      "sha256": "3a5cb36376fc4c65c5ce73f5693cf78565eb879ec647cc27814539ad664fd549"
+    },
+    {
+      "path": "src\\finalize_runs.py",
+      "sha256": "ff3b2983d63a889648f30fefad86b4ad10570b3074d17e2db260e75365070b0b"
+    },
+    {
+      "path": "src\\model_difference.py",
+      "sha256": "b932ac2f7fd21db902bfc6312060d492cd004dabc1cf4596310596e856c2de5c"
+    },
+    {
+      "path": "src\\physical.py",
+      "sha256": "e3f2e7ddffc3a338387816eddde9289e5e5895d15fbcd14e8724e0a119f42153"
+    },
+    {
+      "path": "src\\refine2d.py",
+      "sha256": "9271846545eeec8791570957f4215600cef3e493239148f92ea0f29b375f5ced"
+    },
+    {
+      "path": "src\\report.py",
+      "sha256": "e663965304411da86670736a9815223fcc1573fc697fd2c9a5b8cd2c9e741ab0"
+    },
+    {
+      "path": "src\\two_dimensional.py",
+      "sha256": "bb76a2df5f8290140cf603a6a404c9f5d96a6fc9f012a0d04dafcda66ce1546b"
+    },
+    {
+      "path": "src\\verify.py",
+      "sha256": "a84393854a8c82aedfb4c1a8d7d980484ad27104f2719e3c8721a770e1fc8cf3"
+    }
+  ]
+}

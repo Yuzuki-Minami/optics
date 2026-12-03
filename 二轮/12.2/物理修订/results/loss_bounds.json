@@ -1,0 +1,34 @@
+[
+  {
+    "design": "narrow_1",
+    "pixel_loss_lower_bound": 0.036851163643638205
+  },
+  {
+    "design": "narrow_2",
+    "pixel_loss_lower_bound": 0.07061031959187343
+  },
+  {
+    "design": "narrow_3",
+    "pixel_loss_lower_bound": 0.10153690365739486
+  },
+  {
+    "design": "narrow_4",
+    "pixel_loss_lower_bound": 0.1298685836149254
+  },
+  {
+    "design": "visible_1",
+    "pixel_loss_lower_bound": 0.038114393164969805
+  },
+  {
+    "design": "visible_2",
+    "pixel_loss_lower_bound": 0.07292116203550578
+  },
+  {
+    "design": "visible_3",
+    "pixel_loss_lower_bound": 0.10470734721660378
+  },
+  {
+    "design": "visible_4",
+    "pixel_loss_lower_bound": 0.13373507949836497
+  }
+]

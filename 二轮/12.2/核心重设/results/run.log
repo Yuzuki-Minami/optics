@@ -1,0 +1,13 @@
+{'band': 'narrow', 'design': 'hybrid2', 'N': 2, 'ABCD_max': 0.029403777435511584, 'scale_max': 0.011467363443016021, 'A_max': 0.0003507471892347236, 'chebyshev': np.float64(0.008436128376808651)}
+{'band': 'narrow', 'design': 'hybrid3', 'N': 3, 'ABCD_max': 0.022415744549416427, 'scale_max': 0.00875939663689207, 'A_max': 0.00010436635044358544, 'chebyshev': np.float64(0.0005479126537750438)}
+{'band': 'narrow', 'design': 'hybrid4', 'N': 4, 'ABCD_max': 0.0015243644922599154, 'scale_max': 0.0005992815130598794, 'A_max': 2.067860387910958e-05, 'chebyshev': np.float64(3.558539727043607e-05)}
+{'band': 'narrow', 'design': 'positive6', 'N': 6, 'ABCD_max': 0.005730770296573966, 'scale_max': 0.002257777020898022, 'A_max': 4.1435268824496774e-05, 'chebyshev': np.float64(1.5010416061466113e-07)}
+{'band': 'narrow', 'design': 'positive8', 'N': 8, 'ABCD_max': 0.0019989476630974893, 'scale_max': 0.0007866690379214614, 'A_max': 5.151703720840395e-05, 'chebyshev': np.float64(6.331602498482714e-10)}
+{'band': 'visible', 'design': 'hybrid2', 'N': 2, 'ABCD_max': 0.4049401333404581, 'scale_max': 0.14512668254615957, 'A_max': 0.004615569540635578, 'chebyshev': np.float64(0.0632111251580278)}
+{'band': 'visible', 'design': 'hybrid3', 'N': 3, 'ABCD_max': 0.2738423864945943, 'scale_max': 0.10061720678888464, 'A_max': 0.0011974105631545329, 'chebyshev': np.float64(0.011254164040695059)}
+{'band': 'visible', 'design': 'hybrid4', 'N': 4, 'ABCD_max': 0.08832875400145826, 'scale_max': 0.03570411933489326, 'A_max': 0.00029560108223636306, 'chebyshev': np.float64(0.002001822459166826)}
+{'band': 'visible', 'design': 'positive6', 'N': 6, 'ABCD_max': 0.0071496273452158745, 'scale_max': 0.0028061637402310158, 'A_max': 4.143529400169044e-05, 'chebyshev': np.float64(6.333211483019944e-05)}
+{'band': 'visible', 'design': 'positive8', 'N': 8, 'ABCD_max': 0.0037230168742702126, 'scale_max': 0.0014627098836710317, 'A_max': 5.297883654709068e-05, 'chebyshev': np.float64(2.003650593620016e-06)}
+ASM narrow 0.005613551314246502 {'band': 'narrow', 'nm': np.float64(488.0), 'input': 'tilt', 'grid': 1.4450032502478353e-05, 'window': 1.4109324752766054e-15}
+ASM visible 0.007239542980515419 {'band': 'visible', 'nm': np.float64(380.0), 'input': 'tilt', 'grid': 1.4595558446522154e-05, 'window': 7.274722028491525e-16}
+DONE {'narrow': 'positive6', 'visible': 'positive6'}

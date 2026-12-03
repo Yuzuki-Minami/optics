@@ -1,0 +1,26 @@
+[
+  {
+    "input": "matched",
+    "direct_integral_relative": 3.239319199454768e-16
+  },
+  {
+    "input": "tilt",
+    "direct_integral_relative": 1.6833293114216957e-16
+  },
+  {
+    "input": "offset",
+    "direct_integral_relative": 4.007502161908155e-16
+  },
+  {
+    "input": "mismatch",
+    "direct_integral_relative": 4.279832621609505e-16
+  },
+  {
+    "input": "coherent",
+    "direct_integral_relative": 3.11346967013865e-16
+  },
+  {
+    "input": "narrow",
+    "direct_integral_relative": 3.2057301189422005e-16
+  }
+]

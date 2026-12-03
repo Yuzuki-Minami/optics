@@ -1,0 +1,17 @@
+{'design': 'narrow_1', 'ABCD': np.float64(0.37084603467139526), 'length': 0.10057990564287395}
+{'design': 'narrow_2', 'ABCD': np.float64(0.0287171947954719), 'length': 0.09268333427084866}
+{'design': 'narrow_3', 'ABCD': np.float64(0.0208803218606931), 'length': 0.08311202962482597}
+{'design': 'narrow_4', 'ABCD': np.float64(0.018345600795194983), 'length': 0.06644875776532023}
+{'design': 'visible_1', 'ABCD': np.float64(0.6901016794173094), 'length': 0.09432820050515646}
+{'design': 'visible_2', 'ABCD': np.float64(0.22895440046075977), 'length': 0.09204120314213485}
+{'design': 'visible_3', 'ABCD': np.float64(0.16597964129451934), 'length': 0.08239961887683478}
+{'design': 'visible_4', 'ABCD': np.float64(0.14459747772815162), 'length': 0.06634200622510873}
+Jones narrow_1 0.3572609300498734 {'design': 'narrow_1', 'grid': 2.959321377071462e-07, 'window': 7.922910956165158e-16}
+Jones narrow_2 0.3197391683710134 {'design': 'narrow_2', 'grid': 6.773495603413304e-07, 'window': 7.975359161519017e-16}
+Jones narrow_3 0.5044311328887107 {'design': 'narrow_3', 'grid': 2.75056643992339e-06, 'window': 3.447905402755681e-08}
+Jones narrow_4 0.5273951593750382 {'design': 'narrow_4', 'grid': 6.338609913962815e-06, 'window': 1.7825628188664293e-07}
+Jones visible_1 0.7585580485561205 {'design': 'visible_1', 'grid': 1.656709518558943e-07, 'window': 1.4621352334252636e-15}
+Jones visible_2 0.8390992493435787 {'design': 'visible_2', 'grid': 1.5991751562276126e-07, 'window': 9.34749528903739e-16}
+Jones visible_3 0.9372840963178085 {'design': 'visible_3', 'grid': 6.4416476693477e-06, 'window': 1.017803228528124e-08}
+Jones visible_4 0.943953187118896 {'design': 'visible_4', 'grid': 2.4266889721725163e-05, 'window': 1.3604976880059823e-08}
+DONE

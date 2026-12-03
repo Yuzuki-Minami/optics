@@ -1,0 +1,20 @@
+[
+  {
+    "band": "narrow",
+    "max_ASM": 0.00663535794315204,
+    "worst_nm": 488.0,
+    "worst_input": "heldout_23",
+    "grid": 2.9193428047184655e-05,
+    "window": 6.409372180922803e-16,
+    "samples": 3330
+  },
+  {
+    "band": "visible",
+    "max_ASM": 0.008454336455224138,
+    "worst_nm": 380.0,
+    "worst_input": "heldout_23",
+    "grid": 2.9486779647767135e-05,
+    "window": 7.726541357358317e-16,
+    "samples": 5820
+  }
+]

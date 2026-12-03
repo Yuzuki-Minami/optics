@@ -1,0 +1,80 @@
+{
+  "config": {
+    "dim": 2,
+    "n": 256,
+    "length": 12.0,
+    "scale_mm": 0.3,
+    "nm": 780.0,
+    "t": 0.5,
+    "D": 0.5,
+    "vx": 1.0,
+    "vy": 0.0,
+    "hbar": 1.0,
+    "m": 1.0,
+    "r": 0.1,
+    "c": 1.0,
+    "kind": "热传导",
+    "exponent": "-D*t*(kx**2+ky**2)",
+    "initial": "exp(-(x**2+y**2))",
+    "velocity": "0.5*exp(-((x-1)**2+y**2))",
+    "backend": "ABCD",
+    "compensate": true,
+    "asm_n": 32768,
+    "asm_span_mm": 32.0
+  },
+  "metrics": {
+    "complex_relative": 0.001301848490580663,
+    "raw_complex_relative": 1.2749433176733678,
+    "compensated_complex_relative": 0.001301848490580663,
+    "intensity_relative": 0.001301132976028791,
+    "absolute_rms": 9.614443210105133e-05,
+    "max_absolute": 0.0003387059289055182,
+    "modulator_max": 1.0,
+    "velocity_modulator_max": 0.0,
+    "A": -3.54287619250826e-05,
+    "B": 0.1439825223361031,
+    "C": -6.945768393814041,
+    "D": 1.9547085465389604,
+    "scale_ratio": 1.0018409225884068
+  },
+  "warnings": [
+    "参考解为有限周期窗口的离散谱解；不等同于无限域解析解。",
+    "调制、逆Fourier变换和复场读出为理想新增模块；不是已建成硬件。",
+    "当前结果未经网格/窗口收敛验证；请加密和扩窗比较。",
+    "二维为旋转对称六面处方的近轴可分离推广，不是二维角谱验收。"
+  ],
+  "provenance": {
+    "D:\\荣誉课题\\二轮\\12.2\\核心重设\\src\\core.py": "73f69b8251ab7cafcadef73aaa5253debc44c72847d8275910d7bb35eca69a2e",
+    "D:\\荣誉课题\\二轮\\12.2\\核心重设\\results\\prescriptions.json": "72e3391e67b89f042bf76108f5a96232f863cc07616ac6a83937b2fbd52bef73",
+    "D:\\荣誉课题\\二轮\\PDE交互求解器\\solver.py": "7683e7bfdbc87d1434d498eb63888ae93256ac802dc2b3e3c21229904a67f539"
+  },
+  "refinement": {
+    "relative_change": 9.663215113659223e-11,
+    "absolute_rms_change": 7.129935322143255e-12,
+    "parameter": "n",
+    "fine_config": {
+      "dim": 2,
+      "n": 512,
+      "length": 12.0,
+      "scale_mm": 0.3,
+      "nm": 780.0,
+      "t": 0.5,
+      "D": 0.5,
+      "vx": 1.0,
+      "vy": 0.0,
+      "hbar": 1.0,
+      "m": 1.0,
+      "r": 0.1,
+      "c": 1.0,
+      "kind": "热传导",
+      "exponent": "-D*t*(kx**2+ky**2)",
+      "initial": "exp(-(x**2+y**2))",
+      "velocity": "0.5*exp(-((x-1)**2+y**2))",
+      "backend": "ABCD",
+      "compensate": true,
+      "asm_n": 32768,
+      "asm_span_mm": 32.0
+    },
+    "note": "固定窗口网格加密差；不能替代扩窗与独立二维角谱验证。"
+  }
+}

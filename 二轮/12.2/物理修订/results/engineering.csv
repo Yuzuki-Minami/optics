@@ -1,0 +1,13 @@
+design,scenario,max_error
+narrow_2,uncoated,0.3197391683710134
+narrow_2,ideal_AR,0.20532914313197312
+narrow_2,substrate_0_5mm,0.32691649344799223
+narrow_4,uncoated,0.5273951593750382
+narrow_4,ideal_AR,0.37336134693380224
+narrow_4,substrate_0_5mm,0.5476937975989428
+visible_2,uncoated,0.8390992493435787
+visible_2,ideal_AR,0.8404311798091071
+visible_2,substrate_0_5mm,0.8467712105912625
+visible_4,uncoated,0.943953187118896
+visible_4,ideal_AR,0.9775926939950432
+visible_4,substrate_0_5mm,0.9583051161891266

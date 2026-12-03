@@ -1,0 +1,57 @@
+{
+  "config": {
+    "dim": 2,
+    "n": 128,
+    "length": 12.0,
+    "scale_mm": 0.3,
+    "nm": 580.5,
+    "t": 1.0,
+    "D": 0.5,
+    "vx": 1.0,
+    "vy": 0.0,
+    "hbar": 1.0,
+    "m": 1.0,
+    "r": 0.1,
+    "c": 1.0,
+    "kind": "Schrödinger",
+    "exponent": "-1j*hbar*t*(kx**2+ky**2)/(2*m)",
+    "initial": "exp(-(x**2+y**2))",
+    "velocity": "0",
+    "backend": "ASM",
+    "compensate": true,
+    "asm_n": 32768,
+    "asm_span_mm": 8.0,
+    "asm_n2": 1024
+  },
+  "metrics": {
+    "complex_relative": 0.0006545407185932124,
+    "raw_complex_relative": 1.6602077443222127,
+    "compensated_complex_relative": 0.0006545407185932124,
+    "intensity_relative": 0.0005951161680832062,
+    "absolute_rms": 6.836209467179331e-05,
+    "max_absolute": 0.00026947033121511014,
+    "modulator_max": 1.0000000000000002,
+    "velocity_modulator_max": 0.0,
+    "A": -4.0717363126496764e-05,
+    "B": 0.19298616618336584,
+    "C": -5.181232097245604,
+    "D": -2.3056858097362563,
+    "scale_ratio": 0.9993619042769301,
+    "edge": 8.953765599403644e-29,
+    "tail": 8.085453717630606e-31,
+    "power_ratio": 1.0000000000000093,
+    "frequency_coverage": 1.0,
+    "asm_pitch_um": 7.8125,
+    "asm_points_per_axis": 1024
+  },
+  "warnings": [
+    "参考解为有限周期窗口的离散谱解；不等同于无限域解析解。",
+    "调制、逆Fourier变换和复场读出为理想新增模块；不是已建成硬件。",
+    "当前结果未经网格/窗口收敛验证；请加密和扩窗比较。"
+  ],
+  "provenance": {
+    "D:\\荣誉课题\\二轮\\12.2\\核心重设\\src\\core.py": "83d982fd7c2da100436b9741272427a7cb62f87e043741775c927b54ee7f69e0",
+    "D:\\荣誉课题\\二轮\\12.2\\核心重设\\results\\prescriptions.json": "72e3391e67b89f042bf76108f5a96232f863cc07616ac6a83937b2fbd52bef73",
+    "D:\\荣誉课题\\二轮\\PDE交互求解器\\solver.py": "bf9fe859fd6d03480532106be75bc30edb77bdb73a65c5565c63de4e91b29076"
+  }
+}

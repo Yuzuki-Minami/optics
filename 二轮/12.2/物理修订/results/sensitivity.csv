@@ -1,0 +1,9 @@
+design,perturbation,max_error
+narrow_4,base,0.5273951593750382
+narrow_4,thickness_plus_1pct,0.5592640362769808
+narrow_4,decenter_2um,0.5377683620578779
+narrow_4,PB_pitch_2um,0.5309268802109638
+visible_4,base,0.943953187118896
+visible_4,thickness_plus_1pct,0.9323084912400763
+visible_4,decenter_2um,0.972642411919874
+visible_4,PB_pitch_2um,0.9427315823600879

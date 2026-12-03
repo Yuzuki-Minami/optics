@@ -1,0 +1,5 @@
+N=6144 380nm input=1 H1: power=0.913218 edge=6.47e-15 tail=7.42e-15
+N=6144 380nm input=1 H2: power=0.833968 edge=8.55e-15 tail=8.95e-15
+N=6144 380nm input=1 H3: power=0.761595 edge=8.38e-15 tail=1.07e-14
+N=6144 380nm input=1 H4: power=0.695494 edge=2.97e-12 tail=2.06e-08
+RESULT {"N": 6144, "span": 0.006, "nm": 380, "input": 1, "error": 0.9548972363484087, "throughput": 0.6954935769626966, "seconds": 56.49655989999883, "planes": [{"H": 1, "total_power": 0.9132183251968284, "edge_fraction": 6.4718620445103594e-15, "spectral_tail_channels": [7.417436912598089e-15, 6.551616399815464e-15]}, {"H": 2, "total_power": 0.8339677047144692, "edge_fraction": 8.548179743441706e-15, "spectral_tail_channels": [8.766679222388848e-15, 8.95068756286623e-15]}, {"H": 3, "total_power": 0.7615945533750175, "edge_fraction": 8.379679920674972e-15, "spectral_tail_channels": [1.068762753867202e-14, 8.288951478882443e-15]}, {"H": 4, "total_power": 0.6954935769626966, "edge_fraction": 2.9657950249632293e-12, "spectral_tail_channels": [2.0616436506585168e-08, 1.3434855606497417e-08]}], "design": "visible_4"}
